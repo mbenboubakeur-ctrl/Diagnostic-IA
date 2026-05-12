@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostic IA responsable PME — Printemps numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ÉCRAN 1 — ACCUEIL
+  ============================================================ -->
+  <section id="screen-1" class="screen screen-active">
+    <div class="screen-inner screen-center">
+      <div class="brand-logo">
+        <img src="images/logo-printemps-numerique.png" alt="Printemps numérique" class="brand-logo-img" />
+      </div>
+
+      <div class="hero-content">
+        <div class="tag-label">Forum RH PME</div>
+        <h1 class="hero-title">Diagnostic IA<br />responsable PME</h1>
+        <p class="hero-subtitle">En 3 minutes, identifiez vos usages, vos freins et vos prochaines étapes pour intégrer l'IA de façon responsable.</p>
+        <p class="hero-description">Vos réponses contribueront à la construction d'une charte simplifiée d'utilisation responsable de l'IA pour les PME québécoises.</p>
+
+        <button class="btn btn-primary btn-large" onclick="goToScreen(2)">
+          <span>Commencer le diagnostic</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="privacy-note">
+          <i class="fas fa-lock"></i>
+          <span>Les données seront utilisées de façon agrégée à des fins d'analyse et de co-construction. Aucune information confidentielle ne doit être saisie.</span>
+        </div>
+      </div>
+
+      <div class="screen-footer">
+        <span>Propulsé par Printemps numérique</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 2 — CONSENTEMENT & COORDONNÉES
+  ============================================================ -->
+  <section id="screen-2" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(1)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 12.5%"></div>
+        </div>
+        <span class="step-label">Étape 1 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Vos informations</h2>
+        <p class="screen-intro">Ces informations nous permettent d'analyser les besoins par secteur et taille d'organisation.</p>
+
+        <form id="form-contact" class="form-grid" novalidate>
+
+          <!-- Consentement -->
+          <div class="form-group full-width consent-block">
+            <label class="checkbox-label" for="consent">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">J'accepte que mes réponses soient utilisées par le Printemps numérique à des fins d'analyse, de suivi et de co-construction d'une charte IA PME. <strong>Obligatoire.</strong></span>
+            </label>
+            <span class="field-error" id="error-consent">Veuillez accepter le consentement pour continuer.</span>
+          </div>
+
+          <!-- Prénom / Nom -->
+          <div class="form-group">
+            <label for="first_name">Prénom <span class="required">*</span></label>
+            <input type="text" id="first_name" name="first_name" placeholder="Ex. : Marie" required autocomplete="given-name" />
+            <span class="field-error" id="error-first_name">Ce champ est obligatoire.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="last_name">Nom <span class="required">*</span></label>
+            <input type="text" id="last_name" name="last_name" placeholder="Ex. : Tremblay" required autocomplete="family-name" />
+            <span class="field-error" id="error-last_name">Ce champ est obligatoire.</span>
+          </div>
+
+          <!-- Organisation / Courriel -->
+          <div class="form-group">
+            <label for="organization">Organisation <span class="required">*</span></label>
+            <input type="text" id="organization" name="organization" placeholder="Ex. : Acme inc." required autocomplete="organization" />
+            <span class="field-error" id="error-organization">Ce champ est obligatoire.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Courriel <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="marie@exemple.ca" required autocomplete="email" />
+            <span class="field-error" id="error-email">Veuillez saisir un courriel valide.</span>
+            <span class="field-error" id="error-email-duplicate">Ce courriel a déjà participé au diagnostic. Merci pour votre contribution !</span>
+          </div>
+
+          <!-- Taille de l'organisation -->
+          <div class="form-group full-width">
+            <label>Taille de l'organisation <span class="required">*</span></label>
+            <div class="pill-group" id="org-size-group" role="group" aria-label="Taille de l'organisation">
+              <button type="button" class="pill-btn" data-group="organization_size" data-value="1 à 5 employés">1 à 5 employés</button>
+              <button type="button" class="pill-btn" data-group="organization_size" data-value="6 à 19 employés">6 à 19 employés</button>
+              <button type="button" class="pill-btn" data-group="organization_size" data-value="20 à 49 employés">20 à 49 employés</button>
+              <button type="button" class="pill-btn" data-group="organization_size" data-value="50 à 99 employés">50 à 99 employés</button>
+              <button type="button" class="pill-btn" data-group="organization_size" data-value="100 employés et plus">100 employés et plus</button>
+            </div>
+            <span class="field-error" id="error-organization_size">Veuillez sélectionner la taille de votre organisation.</span>
+          </div>
+
+          <!-- Secteur -->
+          <div class="form-group full-width">
+            <label>Secteur d'activité <span class="required">*</span></label>
+            <div class="pill-group" id="sector-group" role="group" aria-label="Secteur d'activité">
+              <button type="button" class="pill-btn" data-group="sector" data-value="Affaires, services et gestion">Affaires, services et gestion</button>
+              <button type="button" class="pill-btn" data-group="sector" data-value="Communication, culture et événementiel">Communication, culture et événementiel</button>
+              <button type="button" class="pill-btn" data-group="sector" data-value="Éducation et formation">Éducation et formation</button>
+              <button type="button" class="pill-btn" data-group="sector" data-value="Industries et infrastructures">Industries et infrastructures</button>
+              <button type="button" class="pill-btn" data-group="sector" data-value="Secteurs sociaux et publics">Secteurs sociaux et publics</button>
+              <button type="button" class="pill-btn" data-group="sector" data-value="Technologies et innovation">Technologies et innovation</button>
+            </div>
+            <span class="field-error" id="error-sector">Veuillez sélectionner votre secteur d'activité.</span>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(2, 3)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 3 — NIVEAU D'ADOPTION DE L'IA
+  ============================================================ -->
+  <section id="screen-3" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(2)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 25%"></div>
+        </div>
+        <span class="step-label">Étape 2 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Niveau d'utilisation de l'IA</h2>
+        <p class="screen-intro">Quel est aujourd'hui votre niveau d'utilisation de l'IA dans votre organisation ?</p>
+
+        <div class="choice-list single-choice" id="ai-adoption-group" role="group" aria-label="Niveau d'utilisation de l'IA">
+          <button type="button" class="choice-btn" data-group="ai_adoption_level" data-value="Nous ne l'utilisons pas encore">
+            <span class="choice-icon"><i class="fas fa-seedling"></i></span>
+            <span class="choice-text">Nous ne l'utilisons pas encore</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="ai_adoption_level" data-value="Nous testons quelques outils">
+            <span class="choice-icon"><i class="fas fa-flask"></i></span>
+            <span class="choice-text">Nous testons quelques outils</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="ai_adoption_level" data-value="Certaines équipes l'utilisent régulièrement">
+            <span class="choice-icon"><i class="fas fa-users"></i></span>
+            <span class="choice-text">Certaines équipes l'utilisent régulièrement</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="ai_adoption_level" data-value="L'IA est déjà intégrée à certains processus">
+            <span class="choice-icon"><i class="fas fa-cogs"></i></span>
+            <span class="choice-text">L'IA est déjà intégrée à certains processus</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="ai_adoption_level" data-value="Je ne sais pas">
+            <span class="choice-icon"><i class="fas fa-question-circle"></i></span>
+            <span class="choice-text">Je ne sais pas</span>
+          </button>
+        </div>
+        <span class="field-error" id="error-ai_adoption_level">Veuillez sélectionner une réponse.</span>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(3, 4)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 4 — USAGES ACTUELS OU ENVISAGÉS
+  ============================================================ -->
+  <section id="screen-4" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(3)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 37.5%"></div>
+        </div>
+        <span class="step-label">Étape 3 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Vos usages de l'IA</h2>
+        <p class="screen-intro">Pour quels usages utilisez-vous ou souhaitez-vous utiliser l'IA ? <span class="hint">(Plusieurs choix possibles)</span></p>
+
+        <div class="choice-grid multi-choice" id="ai-usecases-group" role="group" aria-label="Usages de l'IA">
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Rédaction de textes, courriels ou documents">
+            <i class="fas fa-pen"></i> Rédaction de textes, courriels ou documents
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Recrutement et ressources humaines">
+            <i class="fas fa-user-tie"></i> Recrutement et ressources humaines
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Formation interne">
+            <i class="fas fa-graduation-cap"></i> Formation interne
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Service client">
+            <i class="fas fa-headset"></i> Service client
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Analyse de données">
+            <i class="fas fa-chart-bar"></i> Analyse de données
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Automatisation de tâches répétitives">
+            <i class="fas fa-robot"></i> Automatisation de tâches répétitives
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Marketing et communication">
+            <i class="fas fa-bullhorn"></i> Marketing et communication
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Veille stratégique">
+            <i class="fas fa-binoculars"></i> Veille stratégique
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Création visuelle ou sonore">
+            <i class="fas fa-paint-brush"></i> Création visuelle ou sonore
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Gestion administrative">
+            <i class="fas fa-folder-open"></i> Gestion administrative
+          </button>
+          <button type="button" class="choice-chip" data-group="ai_use_cases" data-multi="true" data-value="Autre">
+            <i class="fas fa-plus-circle"></i> Autre
+          </button>
+        </div>
+        <span class="field-error" id="error-ai_use_cases">Veuillez sélectionner au moins un usage.</span>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(4, 5)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 5 — FREINS PRINCIPAUX
+  ============================================================ -->
+  <section id="screen-5" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(4)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 50%"></div>
+        </div>
+        <span class="step-label">Étape 4 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Vos freins principaux</h2>
+        <p class="screen-intro">Quel est votre principal frein à l'utilisation de l'IA ? <span class="hint">(Plusieurs choix possibles)</span></p>
+
+        <div class="choice-grid multi-choice" id="barriers-group" role="group" aria-label="Freins principaux">
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Manque de temps">
+            <i class="fas fa-clock"></i> Manque de temps
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Manque de compétences">
+            <i class="fas fa-book"></i> Manque de compétences
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Incertitude sur les bons outils">
+            <i class="fas fa-tools"></i> Incertitude sur les bons outils
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Peur de faire des erreurs">
+            <i class="fas fa-exclamation-triangle"></i> Peur de faire des erreurs
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Protection des données">
+            <i class="fas fa-shield-alt"></i> Protection des données
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Enjeux juridiques">
+            <i class="fas fa-balance-scale"></i> Enjeux juridiques
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Enjeux éthiques">
+            <i class="fas fa-hand-holding-heart"></i> Enjeux éthiques
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Résistance interne">
+            <i class="fas fa-people-arrows"></i> Résistance interne
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Coûts">
+            <i class="fas fa-dollar-sign"></i> Coûts
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Difficulté à mesurer le retour sur investissement">
+            <i class="fas fa-chart-line"></i> Difficulté à mesurer le ROI
+          </button>
+          <button type="button" class="choice-chip" data-group="main_barriers" data-multi="true" data-value="Autre">
+            <i class="fas fa-plus-circle"></i> Autre
+          </button>
+        </div>
+        <span class="field-error" id="error-main_barriers">Veuillez sélectionner au moins un frein.</span>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(5, 6)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 6 — RISQUES PERÇUS
+  ============================================================ -->
+  <section id="screen-6" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(5)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 62.5%"></div>
+        </div>
+        <span class="step-label">Étape 5 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Risques qui vous préoccupent</h2>
+        <p class="screen-intro">Quels risques vous préoccupent le plus ? <span class="hint">(Plusieurs choix possibles)</span></p>
+
+        <div class="choice-grid multi-choice" id="risks-group" role="group" aria-label="Risques perçus">
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Confidentialité des données">
+            <i class="fas fa-user-secret"></i> Confidentialité des données
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Biais ou discrimination">
+            <i class="fas fa-not-equal"></i> Biais ou discrimination
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Décisions automatisées non contrôlées">
+            <i class="fas fa-ban"></i> Décisions automatisées non contrôlées
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Perte de contrôle humain">
+            <i class="fas fa-user-minus"></i> Perte de contrôle humain
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Qualité ou fiabilité des réponses">
+            <i class="fas fa-spell-check"></i> Qualité ou fiabilité des réponses
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Impacts sur les emplois">
+            <i class="fas fa-briefcase"></i> Impacts sur les emplois
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Cybersécurité">
+            <i class="fas fa-lock"></i> Cybersécurité
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Utilisation non autorisée par les employés">
+            <i class="fas fa-user-times"></i> Utilisation non autorisée
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Manque de transparence">
+            <i class="fas fa-eye-slash"></i> Manque de transparence
+          </button>
+          <button type="button" class="choice-chip" data-group="perceived_risks" data-multi="true" data-value="Autre">
+            <i class="fas fa-plus-circle"></i> Autre
+          </button>
+        </div>
+        <span class="field-error" id="error-perceived_risks">Veuillez sélectionner au moins un risque.</span>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(6, 7)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 7 — BESOINS CONCRETS
+  ============================================================ -->
+  <section id="screen-7" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(6)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 75%"></div>
+        </div>
+        <span class="step-label">Étape 6 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Vos besoins concrets</h2>
+
+        <div class="form-group full-width">
+          <label for="concrete_needs_text">Qu'est-ce qui vous aiderait concrètement à utiliser l'IA de manière responsable ? <span class="optional">(optionnel)</span></label>
+          <textarea id="concrete_needs_text" name="concrete_needs_text" rows="4" placeholder="Décrivez vos besoins en quelques mots…" maxlength="1000"></textarea>
+          <span class="char-count" id="char-count">0 / 1000</span>
+        </div>
+
+        <div class="form-group full-width mt-2">
+          <p class="screen-intro">Quels outils seraient les plus utiles pour vous ? <span class="hint">(Plusieurs choix possibles)</span></p>
+          <div class="choice-grid multi-choice" id="tools-group" role="group" aria-label="Outils utiles">
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Charte simplifiée">
+              <i class="fas fa-file-contract"></i> Charte simplifiée
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Guide pratique">
+              <i class="fas fa-book-open"></i> Guide pratique
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Formation courte">
+              <i class="fas fa-chalkboard-teacher"></i> Formation courte
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Atelier en entreprise">
+              <i class="fas fa-users-cog"></i> Atelier en entreprise
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Modèle de politique interne">
+              <i class="fas fa-clipboard-list"></i> Modèle de politique interne
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Liste d'outils recommandés">
+              <i class="fas fa-list-check"></i> Liste d'outils recommandés
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Accompagnement personnalisé">
+              <i class="fas fa-hands-helping"></i> Accompagnement personnalisé
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Études de cas PME">
+              <i class="fas fa-building"></i> Études de cas PME
+            </button>
+            <button type="button" class="choice-chip" data-group="useful_tools" data-multi="true" data-value="Autre">
+              <i class="fas fa-plus-circle"></i> Autre
+            </button>
+          </div>
+          <span class="field-error" id="error-useful_tools">Veuillez sélectionner au moins un outil.</span>
+        </div>
+
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" onclick="validateAndNext(7, 8)">
+          Continuer <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 8 — PRIORITÉ D'ACTION
+  ============================================================ -->
+  <section id="screen-8" class="screen">
+    <div class="screen-inner">
+      <div class="screen-header">
+        <button class="btn-back" onclick="goToScreen(7)"><i class="fas fa-arrow-left"></i> Retour</button>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="width: 87.5%"></div>
+        </div>
+        <span class="step-label">Étape 7 sur 8</span>
+      </div>
+
+      <div class="screen-body">
+        <h2 class="screen-title">Votre priorité d'action</h2>
+        <p class="screen-intro">Si vous deviez commencer par une seule action dans les 30 prochains jours, laquelle serait la plus utile ?</p>
+
+        <div class="choice-list single-choice" id="priority-group" role="group" aria-label="Priorité d'action">
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Sensibiliser mon équipe">
+            <span class="choice-icon"><i class="fas fa-comment-dots"></i></span>
+            <span class="choice-text">Sensibiliser mon équipe</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Identifier des cas d'usage">
+            <span class="choice-icon"><i class="fas fa-search"></i></span>
+            <span class="choice-text">Identifier des cas d'usage</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Tester un outil IA">
+            <span class="choice-icon"><i class="fas fa-vial"></i></span>
+            <span class="choice-text">Tester un outil IA</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Encadrer les usages internes">
+            <span class="choice-icon"><i class="fas fa-sitemap"></i></span>
+            <span class="choice-text">Encadrer les usages internes</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Former les gestionnaires">
+            <span class="choice-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+            <span class="choice-text">Former les gestionnaires</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Protéger les données">
+            <span class="choice-icon"><i class="fas fa-database"></i></span>
+            <span class="choice-text">Protéger les données</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Mesurer les gains de productivité">
+            <span class="choice-icon"><i class="fas fa-tachometer-alt"></i></span>
+            <span class="choice-text">Mesurer les gains de productivité</span>
+          </button>
+          <button type="button" class="choice-btn" data-group="priority_action" data-value="Autre">
+            <span class="choice-icon"><i class="fas fa-ellipsis-h"></i></span>
+            <span class="choice-text">Autre</span>
+          </button>
+        </div>
+        <span class="field-error" id="error-priority_action">Veuillez sélectionner une priorité.</span>
+      </div>
+
+      <div class="screen-actions">
+        <button class="btn btn-primary btn-large" id="submit-btn" onclick="submitDiagnostic()">
+          <span id="submit-btn-text">Soumettre mon diagnostic</span>
+          <i class="fas fa-paper-plane" id="submit-btn-icon"></i>
+          <span class="spinner" id="submit-spinner" style="display:none;"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉCRAN 9 — FEEDBACK PERSONNALISÉ
+  ============================================================ -->
+  <section id="screen-9" class="screen">
+    <div class="screen-inner screen-center">
+      <div class="feedback-header">
+        <div class="checkmark-anim">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="tag-label" id="feedback-profile-tag"></div>
+        <h2 class="screen-title" id="feedback-title"></h2>
+      </div>
+
+      <div class="feedback-card">
+        <p class="feedback-text" id="feedback-text"></p>
+
+        <div class="feedback-reco">
+          <h3>Recommandations concrètes</h3>
+          <ul id="feedback-reco-list"></ul>
+        </div>
+      </div>
+
+      <div class="feedback-thankyou">
+        <i class="fas fa-leaf"></i>
+        <p>Merci. Vos réponses contribueront à la <strong>Charte IA PME</strong> issue du terrain.</p>
+      </div>
+
+      <div class="feedback-cta">
+        <button class="btn btn-secondary btn-medium" onclick="signupAction('guide')">
+          <i class="fas fa-download"></i>
+          Recevoir le guide express IA &amp; transformation numérique PME
+        </button>
+        <button class="btn btn-secondary btn-medium" onclick="signupAction('charter')">
+          <i class="fas fa-bell"></i>
+          Être informé du lancement de la charte IA PME
+        </button>
+      </div>
+
+      <!-- Modal de confirmation d'inscription -->
+      <div class="modal-overlay" id="signup-modal" style="display:none;" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+          <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+          <h3 id="modal-title">Parfait !</h3>
+          <p id="modal-message">Votre demande a bien été enregistrée. Nous reviendrons vers vous très prochainement.</p>
+          <button class="btn btn-primary" onclick="closeModal()">Fermer</button>
+        </div>
+      </div>
+
+      <div class="kiosk-reset">
+        <button class="btn btn-ghost btn-large" onclick="resetKiosk()">
+          <i class="fas fa-redo"></i>
+          Nouveau diagnostic
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOADING OVERLAY
+  ============================================================ -->
+  <div id="loading-overlay" style="display:none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Analyse en cours…</p>
+    </div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

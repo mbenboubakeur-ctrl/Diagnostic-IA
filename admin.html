@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Diagnostic IA responsable PME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ÉCRAN DE CONNEXION
+  ============================================================ -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="images/logo-printemps-numerique.png" alt="Printemps numérique" class="login-logo-img" />
+      </div>
+      <h1 class="login-title">Tableau de bord</h1>
+      <p class="login-sub">Diagnostic IA responsable PME</p>
+
+      <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+        <!-- Champ username caché pour l'accessibilité navigateur -->
+        <input type="text" name="username" value="admin" autocomplete="username" style="display:none;" readonly />
+        <div class="login-field">
+          <label for="login-password">Mot de passe administrateur</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="••••••••••" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw" onclick="togglePw()" title="Afficher/masquer">
+              <i class="fas fa-eye" id="pw-eye"></i>
+            </button>
+          </div>
+          <span class="login-error" id="login-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <span>Accéder au tableau de bord</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Retour au diagnostic
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TABLEAU DE BORD ADMIN
+  ============================================================ -->
+  <div id="admin-dashboard" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <img src="images/logo-printemps-numerique.png" alt="Printemps numérique" class="sidebar-logo-img" />
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()" title="Fermer le menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="overview" onclick="showSection('overview', this)">
+          <i class="fas fa-chart-pie"></i> Vue d'ensemble
+        </a>
+        <a href="#" class="nav-item" data-section="profiles" onclick="showSection('profiles', this)">
+          <i class="fas fa-user-tag"></i> Profils générés
+        </a>
+        <a href="#" class="nav-item" data-section="barriers" onclick="showSection('barriers', this)">
+          <i class="fas fa-exclamation-triangle"></i> Freins &amp; risques
+        </a>
+        <a href="#" class="nav-item" data-section="needs" onclick="showSection('needs', this)">
+          <i class="fas fa-lightbulb"></i> Besoins &amp; outils
+        </a>
+        <a href="#" class="nav-item" data-section="responses" onclick="showSection('responses', this)">
+          <i class="fas fa-table"></i> Toutes les réponses
+        </a>
+        <a href="#" class="nav-item" data-section="export" onclick="showSection('export', this)">
+          <i class="fas fa-download"></i> Export
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost-sm" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main" id="admin-main">
+
+      <!-- Top bar -->
+      <header class="admin-topbar">
+        <button class="sidebar-open-btn" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="topbar-title">
+          <h1 id="section-title">Vue d'ensemble</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-outline" onclick="refreshData()">
+            <i class="fas fa-sync-alt"></i> Actualiser
+          </button>
+        </div>
+      </header>
+
+      <!-- Filtres globaux -->
+      <div class="filters-bar" id="filters-bar">
+        <div class="filter-group">
+          <label>Taille :</label>
+          <select id="filter-size" onchange="applyFilters()">
+            <option value="">Toutes</option>
+            <option>1 à 5 employés</option>
+            <option>6 à 19 employés</option>
+            <option>20 à 49 employés</option>
+            <option>50 à 99 employés</option>
+            <option>100 employés et plus</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Secteur :</label>
+          <select id="filter-sector" onchange="applyFilters()">
+            <option value="">Tous</option>
+            <option>Affaires, services et gestion</option>
+            <option>Communication, culture et événementiel</option>
+            <option>Éducation et formation</option>
+            <option>Industries et infrastructures</option>
+            <option>Secteurs sociaux et publics</option>
+            <option>Technologies et innovation</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Adoption IA :</label>
+          <select id="filter-adoption" onchange="applyFilters()">
+            <option value="">Tous niveaux</option>
+            <option>Nous ne l'utilisons pas encore</option>
+            <option>Nous testons quelques outils</option>
+            <option>Certaines équipes l'utilisent régulièrement</option>
+            <option>L'IA est déjà intégrée à certains processus</option>
+            <option>Je ne sais pas</option>
+          </select>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="resetFilters()">
+          <i class="fas fa-times"></i> Réinitialiser
+        </button>
+      </div>
+
+      <!-- ── SECTION : Vue d'ensemble ─────────────────────────── -->
+      <section id="section-overview" class="admin-section active">
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-users"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-total">—</div>
+              <div class="kpi-label">Répondants</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-seedling"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-discovery">—</div>
+              <div class="kpi-label">Découverte</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-flask"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-experiment">—</div>
+              <div class="kpi-label">Expérimentation</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-cogs"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-scaling">—</div>
+              <div class="kpi-label">Structuration +</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Niveau d'adoption IA</h3>
+            <div class="chart-container" style="height:260px;">
+              <canvas id="chart-adoption"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Répartition par secteur</h3>
+            <div class="chart-container" style="height:260px;">
+              <canvas id="chart-sector"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Répartition par taille d'organisation</h3>
+            <div class="chart-container" style="height:240px;">
+              <canvas id="chart-size"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Priorités d'action</h3>
+            <div class="chart-container" style="height:240px;">
+              <canvas id="chart-priority"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── SECTION : Profils générés ────────────────────────── -->
+      <section id="section-profiles" class="admin-section">
+        <div class="chart-card full">
+          <h3>Distribution des profils générés</h3>
+          <div class="chart-container" style="height:300px;">
+            <canvas id="chart-profiles"></canvas>
+          </div>
+        </div>
+        <div class="chart-card full">
+          <h3>Profil par secteur d'activité</h3>
+          <div class="chart-container" style="height:340px;">
+            <canvas id="chart-profile-sector"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION : Freins & risques ───────────────────────── -->
+      <section id="section-barriers" class="admin-section">
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Freins les plus fréquents</h3>
+            <div id="barriers-list" class="freq-list"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Risques les plus perçus</h3>
+            <div id="risks-list" class="freq-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION : Besoins & outils ───────────────────────── -->
+      <section id="section-needs" class="admin-section">
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Outils les plus demandés</h3>
+            <div id="tools-list" class="freq-list"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Usages IA les plus cités</h3>
+            <div id="usecases-list" class="freq-list"></div>
+          </div>
+        </div>
+
+        <div class="chart-card full">
+          <h3>Réponses ouvertes — Besoins concrets</h3>
+          <div class="search-bar-wrap">
+            <input type="text" id="search-open" placeholder="Rechercher dans les réponses…" oninput="filterOpenResponses()" />
+          </div>
+          <div id="open-responses-list" class="open-responses"></div>
+        </div>
+      </section>
+
+      <!-- ── SECTION : Toutes les réponses ────────────────────── -->
+      <section id="section-responses" class="admin-section">
+        <div class="table-card">
+          <div class="table-toolbar">
+            <input type="text" id="search-responses" placeholder="Rechercher par nom, organisation, courriel…" oninput="filterResponsesTable()" class="search-input" />
+            <span id="response-count-label" class="count-label"></span>
+          </div>
+          <div class="table-scroll">
+            <table id="responses-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Prénom</th>
+                  <th>Nom</th>
+                  <th>Organisation</th>
+                  <th>Secteur</th>
+                  <th>Taille</th>
+                  <th>Adoption IA</th>
+                  <th>Profil</th>
+                  <th>Priorité</th>
+                </tr>
+              </thead>
+              <tbody id="responses-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination" id="table-pagination"></div>
+        </div>
+      </section>
+
+      <!-- ── SECTION : Export ──────────────────────────────────── -->
+      <section id="section-export" class="admin-section">
+        <div class="export-grid">
+
+          <div class="export-card">
+            <div class="export-icon"><i class="fas fa-table"></i></div>
+            <h3>Export complet CSV</h3>
+            <p>Toutes les réponses avec l'ensemble des champs, prêtes à analyser dans Excel ou Google Sheets.</p>
+            <button class="btn btn-primary" onclick="exportFullCSV()">
+              <i class="fas fa-download"></i> Télécharger CSV complet
+            </button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon"><i class="fas fa-chart-bar"></i></div>
+            <h3>Résumé statistique CSV</h3>
+            <p>Tableau synthétique avec les fréquences par profil, secteur, taille et freins principaux.</p>
+            <button class="btn btn-primary" onclick="exportSummaryCSV()">
+              <i class="fas fa-download"></i> Télécharger le résumé
+            </button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon"><i class="fas fa-comments"></i></div>
+            <h3>Réponses ouvertes CSV</h3>
+            <p>Export uniquement des réponses textuelles libres pour une analyse qualitative.</p>
+            <button class="btn btn-primary" onclick="exportOpenResponsesCSV()">
+              <i class="fas fa-download"></i> Télécharger les textes
+            </button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-icon"><i class="fas fa-envelope"></i></div>
+            <h3>Liste des abonnements</h3>
+            <p>Participants ayant demandé le guide ou souhaitant être informés du lancement de la charte.</p>
+            <button class="btn btn-primary" onclick="exportSubscribersCSV()">
+              <i class="fas fa-download"></i> Télécharger les abonnés
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
