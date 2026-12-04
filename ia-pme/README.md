@@ -1,23 +1,61 @@
 # IA & PME
 
-Prototype du Printemps numérique dans la continuité de la Charte pratique IA & PME. La plateforme accompagne une PME du choix d’une tâche à l’évaluation de son premier essai.
+Plateforme du Printemps numérique dans la continuité de la Charte pratique IA & PME. Prototype de démonstration, version de travail de décembre 2026.
 
-[Ouvrir la version publique pour tester](https://mbenboubakeur-ctrl.github.io/Diagnostic-IA/ia-pme/)
+Site statique en HTML, CSS et JavaScript, sans dépendance ni serveur. Les fichiers sont prêts à être placés à la racine d’un dépôt GitHub.
 
-## Parcours disponibles
+## Le parcours
 
-- Choisir un cas parmi huit secteurs et préparer une fiche d’essai.
-- Compléter un autodiagnostic ou consulter un exemple de résultat.
-- Simuler le traitement de trois demandes par un agent IA et décider des actions à approuver.
-- Calculer le temps consacré à la préparation, à la relecture et aux corrections.
-- Consulter la Charte en PDF et télécharger les outils proposés.
+Le site suit les six étapes de la proposition IA & PME. Chaque page indique où l’on se trouve dans le parcours.
 
-## Lancer une copie locale
+| Étape | Page | Ce qu’on y trouve |
+| --- | --- | --- |
+| 1. Comprendre | `#comprendre` | Cinq familles d’outils, quelles données confier à l’IA, idées reçues, lexique |
+| 2. S’évaluer | `#diagnostic` | Autodiagnostic de 32 énoncés sur les 8 dimensions de la proposition, radar, priorités |
+| 3. Identifier | `#cas` | Huit fiches sectorielles, filtre, deux usages documentés |
+| 4. Se préparer | `#charte` | Cinq réflexes, six étapes, équipe et changement, vigilance RH, dix engagements |
+| 5. Passer à l’action | `#essai` | Fiche d’essai, grille de 14 vérifications, calcul du gain réel, plan sur 12 mois |
+| 6. Être orienté | `#ressources/aide` | Organismes d’accompagnement et de financement |
 
-Depuis le dossier de la plateforme, lancer `python3 -m http.server 8000`, puis ouvrir [localhost:8000](http://localhost:8000/). Le site utilise HTML, CSS et JavaScript et fonctionne sans clé API.
+La page **Agents IA** (`#agents`) présente quatre degrés d’autonomie, une simulation sur trois demandes fictives, six risques propres aux agents et un modèle de mandat.
 
-La navigation utilise des liens relatifs, ce qui permet de publier le projet dans un sous-dossier de GitHub Pages. Les cas et les références se trouvent dans `contenu.js`. Les formulaires et les calculs se trouvent dans `app.js`.
+## Fichiers
 
-Les réponses et le plan sont conservés dans le navigateur de la personne qui teste. La page **Mes données** permet de les effacer. La simulation d’agent utilise des demandes fictives.
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Gabarit de la page, en-tête et pied de page |
+| `style.css` | Design, couleurs, adaptation aux petits écrans et impression |
+| `contenu.js` | **Tous les textes** : cas, dimensions du diagnostic, grille, modèles, sources |
+| `app.js` | Navigation, formulaires, calculs et sauvegarde locale |
+| `fonts/archivo-variable.woff2` | Police Archivo hébergée sur le site (licence SIL OFL, voir `fonts/OFL.txt`) |
+| `charte-ia-pme.pdf`, `charte-couverture.webp` | Charte originale et sa couverture |
+| `logo-pn-blanc.png`, `logo-pn-encre.png` | Logos du Printemps numérique |
+| `.nojekyll` | Publication des fichiers tels quels sur GitHub Pages |
 
-La Charte PDF conserve les crédits du Printemps numérique et de MOKAFAD.
+Pour modifier un texte, ouvrez `contenu.js`. Pour changer une couleur, modifiez les variables au début de `style.css`.
+
+## Essayer le site sur votre ordinateur
+
+Ouvrez un terminal dans le dossier `ia-pme`, puis lancez :
+
+```sh
+python3 -m http.server 8000
+```
+
+Ouvrez ensuite http://localhost:8000. Sur Windows : `py -m http.server 8000`.
+
+## Publier avec GitHub Pages
+
+1. Déposez le contenu du dossier à la racine du dépôt (`index.html` doit être à la racine).
+2. Dans **Settings**, puis **Pages**, choisissez **Deploy from a branch**, la branche `main` et le dossier `/(root)`.
+3. GitHub affiche l’adresse du site après quelques minutes.
+
+## Données
+
+Les réponses sont conservées dans le stockage local du navigateur, sous la clé `pn.ia-pme.v2`. Rien n’est transmis à un serveur ni à un modèle d’IA. À la première visite, la fiche d’essai, la grille, le calcul et le plan de l’ancienne version (`pn.ia-pme.v1`) sont repris. Les anciennes réponses au diagnostic ne le sont pas, puisque les dimensions ont changé.
+
+La simulation d’agent suit des scénarios fictifs écrits dans le code. Un branchement à un vrai modèle d’IA serait un développement distinct.
+
+## Contenus et crédits
+
+La Charte PDF conserve ses crédits et ses sources. Elle a été réalisée avec la participation financière du gouvernement du Québec. Les références de la plateforme sont dans la page **Méthode et sources** et dans `contenu.js`.

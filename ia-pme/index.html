@@ -1,3 +1,70 @@
 <!doctype html>
-<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b25"><meta name="description" content="Passez de la Charte IA & PME à un premier essai mesurable. Un parcours et des outils du Printemps numérique pour les PME québécoises."><title>IA & PME · Printemps numérique</title><link rel="stylesheet" href="style.css"><script defer src="contenu.js"></script><script defer src="app.js"></script></head>
-<body><a class="sr-skip" href="#contenu" id="skip">Aller au contenu</a><header class="navhead"><div class="wrap navbar"><a class="wordmark" href="#accueil" aria-label="IA et PME, accueil">IA <i>&amp;</i> PME</a><button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav" aria-expanded="false">Menu</button><nav id="nav" aria-label="Navigation principale"><a href="#charte">La Charte</a><a href="#cas">Cas d’usage</a><a href="#diagnostic">Autodiagnostic</a><a href="#agents">Agents IA</a><a href="#ressources">Ressources</a><a class="plan-link" href="#essai">Mon essai</a></nav><span class="nav-pn"><img src="logo-pn-blanc.png" alt="Printemps numérique"></span></div></header><p id="storage-note" class="banner-notice" hidden></p><main id="app" tabindex="-1"><noscript>Activez JavaScript pour utiliser les outils interactifs. <a href="charte-ia-pme.pdf">Consulter la Charte pratique en PDF</a>.</noscript></main><div id="paper" class="print-only"></div><div id="live" class="screen-reader" role="status" aria-live="polite"></div><footer class="foot"><div class="wrap"><img src="logo-pn-blanc.png" alt="Printemps numérique"><p>IA & PME prolonge la Charte pratique du Printemps numérique et de MOKAFAD. Édition de travail de novembre 2026.</p><div class="footlinks"><a href="#methode">Méthode et sources</a><a href="#donnees">Mes données</a></div></div></footer></body></html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1c27">
+  <title>IA &amp; PME | Printemps numérique</title>
+  <meta name="description" content="De la Charte IA &amp; PME à un premier essai mesurable. Comprendre, s’évaluer, choisir une tâche, encadrer les agents et trouver de l’accompagnement au Québec.">
+  <meta property="og:title" content="IA &amp; PME | Printemps numérique">
+  <meta property="og:description" content="Un parcours pour choisir un usage de l’IA, préparer son équipe et mesurer le vrai gain, vérification comprise.">
+  <meta property="og:image" content="charte-couverture.webp">
+  <meta property="og:locale" content="fr_CA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1c27'/%3E%3Cpath d='M7 9l4 14 4-14M17 23l4-14 4 14' fill='none' stroke='%23ea5a33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="contenu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#app" id="skip">Aller au contenu</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#accueil" aria-label="IA et PME, accueil">
+        <span class="brand-mark">IA&nbsp;&amp;&nbsp;PME</span>
+        <img class="brand-pn" src="logo-pn-encre.png" alt="Printemps numérique" width="761" height="169">
+      </a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
+      <nav id="nav" class="nav" aria-label="Navigation principale">
+        <a href="#comprendre">Comprendre</a>
+        <a href="#diagnostic">S’évaluer</a>
+        <a href="#cas">Cas d’usage</a>
+        <a href="#agents">Agents IA</a>
+        <a href="#charte">La Charte</a>
+        <a href="#ressources">Ressources</a>
+        <a class="nav-cta" href="#essai">Mon essai</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="storage-note" class="storage-note" role="status" hidden></p>
+
+  <main id="app" tabindex="-1">
+    <noscript>
+      <div class="wrap noscript">
+        <p>Activez JavaScript pour utiliser l’autodiagnostic, les fiches d’essai et la simulation d’agent.</p>
+        <p><a href="charte-ia-pme.pdf">Consulter la Charte pratique en PDF</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <div id="paper" class="print-only"></div>
+  <div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <img src="logo-pn-blanc.png" alt="Printemps numérique" width="761" height="169" class="foot-logo">
+        <p>IA &amp; PME prolonge la Charte pratique du Printemps numérique et de MOKAFAD. La Charte a été réalisée avec la participation financière du gouvernement du Québec.</p>
+      </div>
+      <nav aria-label="Pied de page" class="foot-links">
+        <a href="#methode">Méthode et sources</a>
+        <a href="#donnees">Mes données</a>
+        <a href="charte-ia-pme.pdf" target="_blank" rel="noopener">Charte en PDF</a>
+      </nav>
+      <p class="foot-note">Prototype de démonstration, version de travail de décembre 2026. Les outils ne remplacent pas un avis juridique, technique ou professionnel propre à votre situation.</p>
+    </div>
+  </footer>
+</body>
+</html>
