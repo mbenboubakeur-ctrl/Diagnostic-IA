@@ -1,0 +1,33 @@
+# Vérifie chaque mois les liens et les dates de revue des contenus IA & PME.
+# Un signalement (issue) est ouvert si un lien est brisé ou si une revue est due.
+name: Vérifier les contenus
+
+on:
+  schedule:
+    - cron: '17 12 1 * *'   # le 1er de chaque mois, vers 7 h 17 à Montréal
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Tester les liens et les dates
+        id: test
+        continue-on-error: true
+        run: node ia-pme/outils/verifier-contenus.mjs --rapport rapport.md
+      - name: Ouvrir un signalement si nécessaire
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s rapport.md
+          if [ "${{ steps.test.outcome }}" = "failure" ] || grep -Eq '^## Revue éditoriale .*\([1-9][0-9]*\)$' rapport.md; then
+            gh issue create --title "Contenus IA & PME à vérifier ($(date +%Y-%m))" --body-file rapport.md
+          fi
